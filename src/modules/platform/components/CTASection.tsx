@@ -6,13 +6,13 @@ import { contact } from '@/data/content';
 
 export default function CTASection() {
   return (
-    <section className="container-px mx-auto max-w-7xl py-20">
+    <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl bg-navy-900 px-8 py-14 text-center sm:px-16"
+        className="relative overflow-hidden rounded-3xl bg-navy-900 px-6 py-12 text-center sm:px-16 sm:py-14"
       >
         <div className="absolute inset-0 bg-grid opacity-30" />
         <div className="absolute -left-20 -bottom-20 size-72 rounded-full bg-electric-500/20 blur-3xl" />

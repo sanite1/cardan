@@ -17,7 +17,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-navy-950">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy-950">
       <AnimatePresence mode="sync">
         <motion.div
           key={index}
@@ -35,45 +35,48 @@ export default function Hero() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-900/60" />
-      <div className="absolute inset-0 bg-grid opacity-40" />
+      {/* Overlays: keep the photo visible while text stays readable */}
+      <div className="absolute inset-0 bg-navy-950/50" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/25" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-950/80 to-transparent" />
+      <div className="absolute inset-0 bg-grid opacity-25" />
 
-      <div className="container-px relative z-10 mx-auto max-w-7xl pt-24">
+      <div className="container-px relative z-10 mx-auto w-full max-w-7xl pb-12 pt-28 sm:pb-16 sm:pt-24">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-electric-500/40 bg-electric-500/10 px-4 py-1.5 text-sm font-medium text-electric-400">
+          <span className="inline-flex items-center gap-2 rounded-full border border-electric-500/40 bg-electric-500/10 px-3 py-1.5 text-xs font-medium text-electric-400 sm:text-sm">
             <Zap className="size-4" /> {company.rcNumber}
           </span>
 
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white text-balance sm:mt-6 sm:text-5xl lg:text-6xl">
             Powering Nigeria with{' '}
-            <span className="text-electric-400">Electrical & Mechanical</span>{' '}
+            <span className="text-electric-400">Electrical &amp; Mechanical</span>{' '}
             Engineering Excellence
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-steel-200">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-steel-200 sm:mt-6 sm:text-lg">
             {company.intro}
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link to="/services">
-              <Button variant="accent" size="lg">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+            <Link to="/services" className="w-full sm:w-auto">
+              <Button variant="accent" size="lg" className="w-full justify-center">
                 Explore Our Services <ArrowRight />
               </Button>
             </Link>
-            <Link to="/contact">
-              <Button variant="light" size="lg">
+            <Link to="/contact" className="w-full sm:w-auto">
+              <Button variant="light" size="lg" className="w-full justify-center">
                 Request a Quote
               </Button>
             </Link>
           </div>
         </motion.div>
 
-        <div className="mt-16 flex gap-2">
+        <div className="mt-10 flex gap-2 sm:mt-16">
           {heroSlides.map((_, i) => (
             <button
               key={i}

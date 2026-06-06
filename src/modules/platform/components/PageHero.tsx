@@ -10,7 +10,7 @@ type Props = {
 
 export default function PageHero({ title, subtitle, crumb }: Props) {
   return (
-    <section className="relative overflow-hidden bg-navy-950 pt-32 pb-16">
+    <section className="relative overflow-hidden bg-navy-950 pt-28 pb-12 sm:pt-32 sm:pb-16">
       <div className="absolute inset-0 bg-grid opacity-30" />
       <div className="absolute -right-24 -top-24 size-96 rounded-full bg-electric-500/10 blur-3xl" />
       <div className="container-px relative z-10 mx-auto max-w-7xl">
@@ -26,11 +26,13 @@ export default function PageHero({ title, subtitle, crumb }: Props) {
             <ChevronRight className="size-4" />
             <span className="text-electric-400">{crumb}</span>
           </nav>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl lg:text-5xl">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-4 max-w-2xl text-lg text-steel-200">{subtitle}</p>
+            <p className="mt-4 max-w-2xl text-base text-steel-200 sm:text-lg">
+              {subtitle}
+            </p>
           )}
         </motion.div>
       </div>

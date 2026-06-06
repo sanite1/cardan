@@ -51,7 +51,7 @@ export default function Contact() {
         subtitle="Tell us about your electrical or mechanical project and our team will respond promptly."
       />
 
-      <section className="container-px mx-auto max-w-7xl py-20">
+      <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -30,7 +30,7 @@ export default function Products() {
         subtitle="We supply quality electrical and mechanical equipment from trusted brands including Alfanar and Transdelta."
       />
 
-      <section className="container-px mx-auto max-w-7xl py-20">
+      <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
         {/* Filter bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex flex-wrap gap-1 rounded-2xl bg-steel-100 p-1.5">

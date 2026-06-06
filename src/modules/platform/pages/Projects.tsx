@@ -16,7 +16,7 @@ export default function Projects() {
         subtitle="A record of electrical and mechanical work delivered for leading manufacturers across Nigeria."
       />
 
-      <section className="container-px mx-auto max-w-7xl py-20">
+      <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
         <div className="space-y-16">
           {projects.map((project, i) => (
             <motion.div

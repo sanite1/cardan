@@ -21,8 +21,8 @@ export default function Header() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-steel-200 bg-white/90 py-3 backdrop-blur-md'
-          : 'bg-transparent py-5'
+          ? 'border-b border-steel-200 bg-white py-3 shadow-sm'
+          : 'bg-transparent py-4 sm:py-5'
       )}
     >
       <div className="container-px mx-auto flex max-w-7xl items-center justify-between">

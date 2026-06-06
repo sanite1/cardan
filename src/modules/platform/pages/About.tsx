@@ -24,8 +24,8 @@ export default function About() {
       />
 
       {/* Intro — editorial split with offset frame */}
-      <section className="container-px mx-auto max-w-7xl py-24">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+      <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ export default function About() {
 
       {/* Foundation — editorial list */}
       <section className="border-t border-steel-200 bg-white">
-        <div className="container-px mx-auto grid max-w-7xl gap-12 py-24 lg:grid-cols-12">
+        <div className="container-px mx-auto grid max-w-7xl gap-12 py-16 sm:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <Badge className="mb-4">Our Foundation</Badge>
@@ -127,7 +127,7 @@ export default function About() {
       </section>
 
       {/* Core values — dark matrix */}
-      <section className="relative overflow-hidden bg-navy-950 py-24">
+      <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-24">
         <div className="bg-grid absolute inset-0 opacity-30" />
         <div className="container-px relative z-10 mx-auto max-w-7xl">
           <div className="max-w-xl">

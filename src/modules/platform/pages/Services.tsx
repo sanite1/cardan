@@ -24,7 +24,7 @@ export default function Services() {
         subtitle="Comprehensive design, installation and maintenance services across electrical and mechanical systems for industrial and commercial clients nationwide."
       />
 
-      <section className="container-px mx-auto max-w-7xl py-20">
+      <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
         {/* Service selector rail */}
         <div className="grid gap-3 sm:grid-cols-3">
           {services.map((s, i) => {

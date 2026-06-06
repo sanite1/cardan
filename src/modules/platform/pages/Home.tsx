@@ -75,7 +75,7 @@ export default function Home() {
       </section>
 
       {/* Services — bento grid */}
-      <section className="container-px mx-auto max-w-7xl py-24">
+      <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <Badge className="mb-4">What We Do</Badge>
@@ -137,7 +137,7 @@ export default function Home() {
 
       {/* About — editorial split */}
       <section className="bg-steel-50 bg-grid-dark">
-        <div className="container-px mx-auto grid max-w-7xl items-center gap-16 py-24 lg:grid-cols-2">
+        <div className="container-px mx-auto grid max-w-7xl items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -196,7 +196,7 @@ export default function Home() {
       </section>
 
       {/* Why Cardan — numbered steps band */}
-      <section className="relative overflow-hidden bg-navy-950 py-24">
+      <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-24">
         <div className="bg-grid absolute inset-0 opacity-30" />
         <div className="container-px relative z-10 mx-auto max-w-7xl">
           <div className="max-w-2xl">
@@ -240,7 +240,7 @@ export default function Home() {
       </section>
 
       {/* Projects — interactive showcase */}
-      <section className="container-px mx-auto max-w-7xl py-24">
+      <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <Badge className="mb-4">Selected Work</Badge>
