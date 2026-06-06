@@ -32,24 +32,26 @@ export default function Products() {
 
       <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
         {/* Filter bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex flex-wrap gap-1 rounded-2xl bg-steel-100 p-1.5">
-            {brands.map((brand) => (
-              <button
-                key={brand}
-                onClick={() => setFilter(brand)}
-                className={cn(
-                  'rounded-xl px-5 py-2 text-sm font-semibold transition-colors',
-                  filter === brand
-                    ? 'bg-navy-900 text-white shadow-sm'
-                    : 'text-navy-800 hover:bg-white'
-                )}
-              >
-                {brand}
-              </button>
-            ))}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+            <div className="inline-flex gap-1 rounded-2xl bg-steel-100 p-1.5">
+              {brands.map((brand) => (
+                <button
+                  key={brand}
+                  onClick={() => setFilter(brand)}
+                  className={cn(
+                    'whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-colors sm:px-5',
+                    filter === brand
+                      ? 'bg-navy-900 text-white shadow-sm'
+                      : 'text-navy-800 hover:bg-white'
+                  )}
+                >
+                  {brand}
+                </button>
+              ))}
+            </div>
           </div>
-          <span className="text-sm text-steel-500">
+          <span className="shrink-0 text-sm text-steel-500">
             {visible.length} {visible.length === 1 ? 'product' : 'products'}
           </span>
         </div>

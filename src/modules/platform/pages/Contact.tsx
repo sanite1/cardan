@@ -1,11 +1,47 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Send,
+  CheckCircle2,
+  Clock,
+  ArrowUpRight,
+} from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PageMeta from '@/components/shared/PageMeta';
 import { pageSeo } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import { contact } from '@/data/content';
+
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
+  contact.address
+)}&output=embed`;
+
+const channels = [
+  {
+    icon: Phone,
+    label: 'Call Us',
+    value: contact.phone,
+    sub: 'Mon to Sat, business hours',
+    href: `tel:${contact.phoneHref}`,
+  },
+  {
+    icon: Mail,
+    label: 'Email Us',
+    value: contact.email,
+    sub: 'We reply promptly',
+    href: `mailto:${contact.email}`,
+  },
+  {
+    icon: MapPin,
+    label: 'Visit Us',
+    value: 'Akowonjo, Lagos',
+    sub: 'Tax Office Building',
+    href: `https://www.google.com/maps?q=${encodeURIComponent(contact.address)}`,
+  },
+];
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -26,22 +62,6 @@ export default function Contact() {
     form.reset();
   }
 
-  const details = [
-    { icon: MapPin, label: 'Visit Us', value: contact.address },
-    {
-      icon: Phone,
-      label: 'Call Us',
-      value: contact.phone,
-      href: `tel:${contact.phoneHref}`,
-    },
-    {
-      icon: Mail,
-      label: 'Email Us',
-      value: contact.email,
-      href: `mailto:${contact.email}`,
-    },
-  ];
-
   return (
     <>
       <PageMeta seo={pageSeo.contact} />
@@ -52,69 +72,52 @@ export default function Contact() {
       />
 
       <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="grid overflow-hidden rounded-[2rem] border border-steel-200 shadow-xl lg:grid-cols-5"
-        >
-          {/* Info panel */}
-          <div className="relative overflow-hidden bg-navy-950 p-8 sm:p-10 lg:col-span-2">
-            <div className="bg-grid absolute inset-0 opacity-30" />
-            <div className="absolute -right-16 -top-16 size-56 rounded-full bg-electric-500/15 blur-3xl" />
-            <div className="relative z-10 flex h-full flex-col">
-              <h2 className="text-2xl font-bold text-white">
-                Contact Information
-              </h2>
-              <p className="mt-3 text-steel-300">
-                Reach out through any of the channels below. We're here to
-                help.
-              </p>
-
-              <div className="mt-10 space-y-7">
-                {details.map((d) => (
-                  <div key={d.label} className="flex gap-4">
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-electric-500/15 text-electric-400">
-                      <d.icon className="size-5" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-steel-400">
-                        {d.label}
-                      </div>
-                      {d.href ? (
-                        <a
-                          href={d.href}
-                          className="mt-1 block font-medium text-white hover:text-electric-400"
-                        >
-                          {d.value}
-                        </a>
-                      ) : (
-                        <p className="mt-1 font-medium text-white">{d.value}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
+        {/* Quick contact channels */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          {channels.map((c, i) => (
+            <motion.a
+              key={c.label}
+              href={c.href}
+              target={c.icon === MapPin ? '_blank' : undefined}
+              rel={c.icon === MapPin ? 'noreferrer' : undefined}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-steel-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-electric-500/40 hover:shadow-lg"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-electric-500/10 text-electric-600 transition-colors group-hover:bg-electric-500 group-hover:text-white">
+                <c.icon className="size-6" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-xs font-semibold uppercase tracking-wider text-steel-400">
+                  {c.label}
+                </div>
+                <div className="mt-0.5 truncate font-bold text-navy-900">
+                  {c.value}
+                </div>
+                <div className="mt-0.5 text-xs text-steel-500">{c.sub}</div>
               </div>
+              <ArrowUpRight className="ml-auto size-5 shrink-0 text-steel-300 transition-colors group-hover:text-electric-500" />
+            </motion.a>
+          ))}
+        </div>
 
-              <div className="mt-auto pt-10">
-                <p className="text-sm text-steel-400">
-                  Mon – Sat, business hours. We respond to all enquiries
-                  promptly.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Form panel */}
-          <div className="bg-white p-8 sm:p-10 lg:col-span-3">
+        {/* Form + map sidebar */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-5">
+          {/* Form */}
+          <div className="rounded-[2rem] border border-steel-200 bg-white p-6 shadow-sm sm:p-9 lg:col-span-3">
             <h2 className="text-2xl font-bold text-navy-900">
-              Send Us a Message
+              Send us a message
             </h2>
+            <p className="mt-2 text-steel-500">
+              Fill in the form and we'll get back to you with the right
+              engineering solution.
+            </p>
 
             {sent && (
-              <div className="mt-4 flex items-center gap-2 rounded-xl bg-electric-500/10 px-4 py-3 text-sm font-medium text-electric-600">
-                <CheckCircle2 className="size-5" />
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-electric-500/10 px-4 py-3 text-sm font-medium text-electric-600">
+                <CheckCircle2 className="size-5 shrink-0" />
                 Your email client is opening. Thank you for reaching out!
               </div>
             )}
@@ -156,7 +159,49 @@ export default function Contact() {
               </Button>
             </form>
           </div>
-        </motion.div>
+
+          {/* Sidebar: map + office */}
+          <div className="flex flex-col gap-6 lg:col-span-2">
+            <div className="overflow-hidden rounded-[2rem] border border-steel-200 shadow-sm">
+              <iframe
+                title="Cardan Engineering location"
+                src={mapSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-56 w-full border-0 sm:h-64"
+              />
+            </div>
+
+            <div className="relative flex-1 overflow-hidden rounded-[2rem] bg-navy-950 p-7 sm:p-8">
+              <div className="bg-grid absolute inset-0 opacity-30" />
+              <div className="absolute -right-16 -top-16 size-56 rounded-full bg-electric-500/15 blur-3xl" />
+              <div className="relative z-10">
+                <h3 className="text-lg font-bold text-white">Head Office</h3>
+                <ul className="mt-5 space-y-5 text-sm">
+                  <li className="flex gap-3">
+                    <MapPin className="mt-0.5 size-5 shrink-0 text-electric-400" />
+                    <span className="text-steel-300">{contact.address}</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <Clock className="mt-0.5 size-5 shrink-0 text-electric-400" />
+                    <span className="text-steel-300">
+                      Monday to Saturday, business hours
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <Mail className="mt-0.5 size-5 shrink-0 text-electric-400" />
+                    <a
+                      href={`mailto:${contact.altEmail}`}
+                      className="text-steel-300 transition-colors hover:text-electric-400"
+                    >
+                      {contact.altEmail}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );
