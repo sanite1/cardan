@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { heroSlides, company } from '@/data/content';
 
@@ -48,11 +48,7 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-electric-500/40 bg-electric-500/10 px-3 py-1.5 text-xs font-medium text-electric-400 sm:text-sm">
-            <Zap className="size-4" /> {company.rcNumber}
-          </span>
-
-          <h1 className="mt-5 text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white text-balance sm:mt-6 sm:text-5xl lg:text-6xl">
+          <h1 className="text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
             Powering Nigeria with{' '}
             <span className="text-electric-400">Electrical &amp; Mechanical</span>{' '}
             Engineering Excellence

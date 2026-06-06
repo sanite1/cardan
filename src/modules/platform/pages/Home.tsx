@@ -255,7 +255,35 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-5">
+        {/* Mobile / tablet: visual project cards */}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:hidden">
+          {projects.slice(0, 4).map((project) => (
+            <Link
+              key={project.title}
+              to="/projects"
+              className="group relative overflow-hidden rounded-2xl"
+            >
+              <img
+                src={project.images[0]}
+                alt={project.title}
+                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <div className="flex items-center gap-2 text-xs font-medium text-electric-400">
+                  <Building2 className="size-3.5 shrink-0" />
+                  <span className="truncate">{project.client}</span>
+                </div>
+                <h3 className="mt-1 text-lg font-bold leading-snug text-white">
+                  {project.title}
+                </h3>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Desktop: interactive showcase */}
+        <div className="mt-12 hidden gap-6 lg:grid lg:grid-cols-5">
           <motion.div
             key={active}
             initial={{ opacity: 0.4, scale: 0.99 }}
