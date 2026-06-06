@@ -1,0 +1,332 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ShieldCheck,
+  Cpu,
+  Wrench,
+  Building2,
+} from 'lucide-react';
+import Hero from '../components/Hero';
+import CTASection from '../components/CTASection';
+import ClientMarquee from '../components/ClientMarquee';
+import PageMeta from '@/components/shared/PageMeta';
+import { pageSeo } from '@/lib/seo';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  services,
+  stats,
+  company,
+  coreValues,
+  assets,
+  projects,
+} from '@/data/content';
+
+const whyItems = [
+  {
+    icon: ShieldCheck,
+    title: 'Standards & Safety',
+    text: 'Every project meets statutory requirements and is executed by certified, qualified personnel.',
+  },
+  {
+    icon: Cpu,
+    title: 'Innovative Technology',
+    text: 'We apply appropriate, modern technology to solve complex electrical and mechanical problems.',
+  },
+  {
+    icon: Wrench,
+    title: 'End-to-End Delivery',
+    text: 'From design and supply through installation and maintenance, one accountable partner.',
+  },
+];
+
+export default function Home() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <>
+      <PageMeta seo={pageSeo.home} />
+      <Hero />
+
+      {/* Overlapping stats bar */}
+      <section className="container-px relative z-20 mx-auto -mt-16 max-w-6xl">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-navy-800 shadow-2xl shadow-navy-900/30 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="bg-navy-900 px-6 py-8 text-center"
+            >
+              <div className="text-4xl font-bold text-electric-400">
+                {s.value}
+              </div>
+              <div className="mt-2 text-sm font-medium text-steel-300">
+                {s.label}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services — bento grid */}
+      <section className="container-px mx-auto max-w-7xl py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <Badge className="mb-4">What We Do</Badge>
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 text-balance sm:text-4xl">
+              Engineering services built on standards
+            </h2>
+          </div>
+          <Link to="/services">
+            <Button variant="outline" size="md">
+              All Services <ArrowRight />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-3 md:grid-rows-2 lg:h-[560px]">
+          {services.map((service, i) => (
+            <motion.div
+              key={service.slug}
+              initial={{ opacity: 0, scale: 0.97 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className={`group relative min-h-64 overflow-hidden rounded-3xl ${
+                i === 0 ? 'md:col-span-2 md:row-span-2' : ''
+              }`}
+            >
+              <img
+                src={service.image}
+                alt={service.title}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent" />
+              <div className="absolute inset-0 flex flex-col justify-end p-7">
+                <h3
+                  className={`font-bold text-white ${
+                    i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl'
+                  }`}
+                >
+                  {service.title}
+                </h3>
+                <p
+                  className={`mt-2 max-w-md text-sm leading-relaxed text-steel-200 ${
+                    i === 0 ? 'block' : 'line-clamp-2'
+                  }`}
+                >
+                  {service.summary}
+                </p>
+                <Link
+                  to="/services"
+                  className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-electric-400 transition-all group-hover:gap-3"
+                >
+                  Learn more <ArrowUpRight className="size-4" />
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* About — editorial split */}
+      <section className="bg-steel-50 bg-grid-dark">
+        <div className="container-px mx-auto grid max-w-7xl items-center gap-16 py-24 lg:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative"
+          >
+            <div className="overflow-hidden rounded-[2rem] border border-steel-200 shadow-xl">
+              <img
+                src={assets.aboutImage}
+                alt="Cardan Engineering at work"
+                className="aspect-[4/5] w-full object-cover sm:aspect-[4/3]"
+                onError={(e) => {
+                  e.currentTarget.src = services[0].image;
+                }}
+              />
+            </div>
+            <div className="absolute -bottom-6 -right-2 rounded-2xl bg-navy-900 px-7 py-5 shadow-xl sm:-right-6">
+              <div className="text-3xl font-bold text-electric-400">15+</div>
+              <div className="text-xs font-medium uppercase tracking-wider text-steel-300">
+                Years of Experience
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <Badge className="mb-4">Who We Are</Badge>
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 text-balance sm:text-4xl">
+              An indigenous engineering partner you can trust
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-steel-600">
+              {company.about}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              {coreValues.map((value) => (
+                <span
+                  key={value}
+                  className="rounded-full border border-steel-300 bg-white px-4 py-2 text-sm font-medium text-navy-800"
+                >
+                  {value}
+                </span>
+              ))}
+            </div>
+            <Link to="/about" className="mt-8 inline-block">
+              <Button variant="primary" size="md">
+                More About Us <ArrowRight />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Why Cardan — numbered steps band */}
+      <section className="relative overflow-hidden bg-navy-950 py-24">
+        <div className="bg-grid absolute inset-0 opacity-30" />
+        <div className="container-px relative z-10 mx-auto max-w-7xl">
+          <div className="max-w-2xl">
+            <Badge className="mb-4">Why Cardan</Badge>
+            <h2 className="text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+              Engineering done right
+            </h2>
+            <p className="mt-4 text-lg text-steel-300">
+              {company.qualityPolicy}
+            </p>
+          </div>
+
+          <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-0">
+            {whyItems.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
+                className={`relative px-0 md:px-10 ${
+                  i !== 0 ? 'md:border-l md:border-white/10' : ''
+                }`}
+              >
+                <span className="outline-number text-6xl font-bold text-electric-500">
+                  0{i + 1}
+                </span>
+                <div className="mt-5 flex size-12 items-center justify-center rounded-xl bg-electric-500/15 text-electric-400">
+                  <item.icon className="size-6" />
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-steel-400">
+                  {item.text}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects — interactive showcase */}
+      <section className="container-px mx-auto max-w-7xl py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <Badge className="mb-4">Selected Work</Badge>
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 text-balance sm:text-4xl">
+              Projects delivered for industry leaders
+            </h2>
+          </div>
+          <Link to="/projects">
+            <Button variant="outline" size="md">
+              All Projects <ArrowRight />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-5">
+          <motion.div
+            key={active}
+            initial={{ opacity: 0.4, scale: 0.99 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-3xl lg:col-span-3"
+          >
+            <img
+              src={projects[active].images[0]}
+              alt={projects[active].title}
+              className="aspect-[16/11] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/20 to-transparent" />
+            <div className="absolute bottom-0 p-8">
+              <div className="flex items-center gap-2 text-sm text-electric-400">
+                <Building2 className="size-4" />
+                {projects[active].client}
+              </div>
+              <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                {projects[active].title}
+              </h3>
+            </div>
+          </motion.div>
+
+          <div className="flex flex-col gap-2 lg:col-span-2">
+            {projects.map((project, i) => (
+              <button
+                key={project.title}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+                className={`group flex items-center gap-4 rounded-2xl border p-3 text-left transition-all ${
+                  active === i
+                    ? 'border-electric-500 bg-electric-500/5'
+                    : 'border-steel-200 hover:border-steel-300'
+                }`}
+              >
+                <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-steel-100">
+                  <img
+                    src={project.images[0]}
+                    alt={project.title}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="truncate font-semibold text-navy-900">
+                    {project.title}
+                  </h4>
+                  <p className="truncate text-sm text-steel-500">
+                    {project.client}
+                  </p>
+                </div>
+                <ArrowUpRight
+                  className={`ml-auto size-5 shrink-0 transition-colors ${
+                    active === i ? 'text-electric-500' : 'text-steel-300'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Clients — marquee */}
+      <section className="border-y border-steel-200 bg-white py-16">
+        <p className="container-px mx-auto mb-10 max-w-7xl text-center text-sm font-semibold uppercase tracking-widest text-steel-500">
+          Trusted by leading manufacturers across Nigeria
+        </p>
+        <ClientMarquee />
+      </section>
+
+      <CTASection />
+    </>
+  );
+}
