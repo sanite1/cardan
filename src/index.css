@@ -25,9 +25,10 @@
   --color-steel-800: #334252;
   --color-steel-900: #2d3946;
 
-  --color-electric-400: #38bdf8;
-  --color-electric-500: #0ea5e9;
-  --color-electric-600: #0284c7;
+  /* Muted, classic steel-blue accent (replaces the former neon cyan). */
+  --color-electric-400: #84a4c9;
+  --color-electric-500: #426492;
+  --color-electric-600: #324d71;
 
   --color-background: #ffffff;
   --color-foreground: var(--color-navy-900);
@@ -40,13 +41,38 @@
   --color-accent-foreground: #ffffff;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-  --radius: 0.75rem;
+  /* Classic, sharp aesthetic — no curves anywhere. */
+  --radius: 0;
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  /*
+   * Brand-wide design decision: a clean, classic, square-cornered look.
+   * This single rule forces every element flat, overriding any `rounded-*`
+   * utility still in the markup. Remove this block to reintroduce curves.
+   */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  /*
+   * Classic, editorial type system: an elegant serif for display headings,
+   * paired with Inter for body and UI. Applied at the element level so every
+   * heading inherits it without per-component changes.
+   */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
   }
 
   html {
@@ -121,6 +147,16 @@
   .outline-number {
     -webkit-text-stroke: 1.5px currentColor;
     -webkit-text-fill-color: transparent;
+  }
+
+  .tilt-glare {
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(255, 255, 255, 0.28),
+      transparent 45%
+    );
+    opacity: var(--glare-o, 0);
+    transition: opacity 0.25s ease-out;
   }
 }
 

@@ -3,15 +3,19 @@ import { cn } from '@/lib/utils';
 
 export function Badge({
   className,
+  children,
   ...props
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full border border-electric-500/30 bg-electric-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-electric-600',
+        'inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-electric-600',
         className
       )}
       {...props}
-    />
+    >
+      <span aria-hidden className="h-px w-7 bg-current opacity-60" />
+      {children}
+    </span>
   );
 }

@@ -5,6 +5,8 @@ import About from '../pages/About';
 import Services from '../pages/Services';
 import Projects from '../pages/Projects';
 import Products from '../pages/Products';
+import News from '../pages/News';
+import NewsDetail from '../pages/NewsDetail';
 import Contact from '../pages/Contact';
 import NotFound from '../pages/NotFound';
 
@@ -17,6 +19,8 @@ export default function PlatformRoutes() {
         <Route path="services" element={<Services />} />
         <Route path="projects" element={<Projects />} />
         <Route path="products" element={<Products />} />
+        <Route path="news" element={<News />} />
+        <Route path="news/:id" element={<NewsDetail />} />
         <Route path="contact" element={<Contact />} />
       </Route>
       <Route path="*" element={<NotFound />} />

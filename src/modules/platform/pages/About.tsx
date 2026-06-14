@@ -93,8 +93,8 @@ export default function About() {
                 The principles behind our work
               </h2>
               <p className="mt-4 text-steel-600">
-                Vision, mission and quality, the pillars that hold every
-                Cardan project to a higher standard.
+                Vision, mission and quality, the pillars that hold every Cardan
+                project to a higher standard.
               </p>
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function About() {
         <div className="bg-grid absolute inset-0 opacity-30" />
         <div className="container-px relative z-10 mx-auto max-w-7xl">
           <div className="max-w-xl">
-            <Badge className="mb-4">What Drives Us</Badge>
+            <Badge className="mb-4 text-electric-400">What Drives Us</Badge>
             <h2 className="text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
               Our core values
             </h2>

@@ -8,22 +8,45 @@ import {
   Cpu,
   Wrench,
   Building2,
+  Search,
+  PencilRuler,
+  HardHat,
+  LifeBuoy,
 } from 'lucide-react';
 import Hero from '../components/Hero';
 import CTASection from '../components/CTASection';
 import ClientMarquee from '../components/ClientMarquee';
+import CountUp from '@/components/shared/CountUp';
+import TiltCard from '@/components/shared/TiltCard';
 import PageMeta from '@/components/shared/PageMeta';
 import { pageSeo } from '@/lib/seo';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  services,
-  stats,
-  company,
-  coreValues,
-  assets,
-  projects,
-} from '@/data/content';
+import { services, stats, company, coreValues, assets } from '@/data/content';
+import { useProjects } from '@/lib/content/useContent';
+
+const process = [
+  {
+    icon: Search,
+    title: 'Consultation & Assessment',
+    text: 'We study your facility and requirements, then scope the right electrical or mechanical solution.',
+  },
+  {
+    icon: PencilRuler,
+    title: 'Design & Engineering',
+    text: 'Our engineers design systems to specification and statutory standards before any work begins.',
+  },
+  {
+    icon: HardHat,
+    title: 'Supply & Installation',
+    text: 'We procure quality equipment and install with certified, experienced personnel on site.',
+  },
+  {
+    icon: LifeBuoy,
+    title: 'Commissioning & Support',
+    text: 'We test, commission and back every project with ongoing maintenance and 24/7 technical support.',
+  },
+];
 
 const whyItems = [
   {
@@ -45,6 +68,7 @@ const whyItems = [
 
 export default function Home() {
   const [active, setActive] = useState(0);
+  const { data: projects } = useProjects();
 
   return (
     <>
@@ -61,10 +85,11 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="bg-navy-900 px-6 py-8 text-center"
+              className="group relative overflow-hidden bg-navy-900 px-6 py-8 text-center transition-colors hover:bg-navy-800"
             >
+              <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-500/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               <div className="text-4xl font-bold text-electric-400">
-                {s.value}
+                <CountUp value={s.value} />
               </div>
               <div className="mt-2 text-sm font-medium text-steel-300">
                 {s.label}
@@ -92,45 +117,50 @@ export default function Home() {
 
         <div className="mt-12 grid gap-4 md:grid-cols-3 md:grid-rows-2 lg:h-[560px]">
           {services.map((service, i) => (
-            <motion.div
+            <TiltCard
               key={service.slug}
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`group relative min-h-64 overflow-hidden rounded-3xl ${
+              className={`min-h-64 ${
                 i === 0 ? 'md:col-span-2 md:row-span-2' : ''
               }`}
             >
-              <img
-                src={service.image}
-                alt={service.title}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent" />
-              <div className="absolute inset-0 flex flex-col justify-end p-7">
-                <h3
-                  className={`font-bold text-white ${
-                    i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl'
-                  }`}
-                >
-                  {service.title}
-                </h3>
-                <p
-                  className={`mt-2 max-w-md text-sm leading-relaxed text-steel-200 ${
-                    i === 0 ? 'block' : 'line-clamp-2'
-                  }`}
-                >
-                  {service.summary}
-                </p>
-                <Link
-                  to="/services"
-                  className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-electric-400 transition-all group-hover:gap-3"
-                >
-                  Learn more <ArrowUpRight className="size-4" />
-                </Link>
-              </div>
-            </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="group relative h-full min-h-64 overflow-hidden rounded-3xl"
+              >
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent" />
+                <span className="tilt-glare pointer-events-none absolute inset-0 z-10" />
+                <div className="absolute inset-0 z-20 flex flex-col justify-end p-7">
+                  <h3
+                    className={`font-bold text-white ${
+                      i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl'
+                    }`}
+                  >
+                    {service.title}
+                  </h3>
+                  <p
+                    className={`mt-2 max-w-md text-sm leading-relaxed text-steel-200 ${
+                      i === 0 ? 'block' : 'line-clamp-2'
+                    }`}
+                  >
+                    {service.summary}
+                  </p>
+                  <Link
+                    to="/services"
+                    className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-electric-400 transition-all group-hover:gap-3"
+                  >
+                    Learn more <ArrowUpRight className="size-4" />
+                  </Link>
+                </div>
+              </motion.div>
+            </TiltCard>
           ))}
         </div>
       </section>
@@ -195,12 +225,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* How We Work — process */}
+      <section className="relative overflow-hidden border-t border-steel-200 bg-steel-50 bg-grid-dark">
+        <div className="container-px mx-auto max-w-7xl py-16 sm:py-24">
+          <div className="max-w-xl">
+            <Badge className="mb-4">How We Work</Badge>
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 text-balance sm:text-4xl">
+              From first brief to final commissioning
+            </h2>
+            <p className="mt-4 text-lg text-steel-600">
+              A disciplined, four-stage process that keeps every project on
+              time, on budget and to standard.
+            </p>
+          </div>
+
+          <div className="relative mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {/* Connector line behind the step nodes (desktop) */}
+            <div className="absolute inset-x-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-steel-300 to-transparent lg:block" />
+            {process.map((step, i) => (
+              <motion.div
+                key={step.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="group relative"
+              >
+                <div className="relative z-10 flex size-14 items-center justify-center rounded-2xl border border-steel-200 bg-white text-electric-600 shadow-sm transition-all group-hover:-translate-y-1 group-hover:border-electric-500/40 group-hover:shadow-lg">
+                  <step.icon className="size-6" />
+                  <span className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-navy-900 text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-navy-900">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-steel-600">
+                  {step.text}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Why Cardan — numbered steps band */}
       <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-24">
         <div className="bg-grid absolute inset-0 opacity-30" />
+        <div className="absolute -top-24 right-0 size-96 rounded-full bg-electric-500/10 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 size-96 rounded-full bg-navy-500/20 blur-3xl" />
         <div className="container-px relative z-10 mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <Badge className="mb-4">Why Cardan</Badge>
+            <Badge className="mb-4 text-electric-400">Why Cardan</Badge>
             <h2 className="text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
               Engineering done right
             </h2>
@@ -259,7 +335,7 @@ export default function Home() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:hidden">
           {projects.slice(0, 4).map((project) => (
             <Link
-              key={project.title}
+              key={project.id}
               to="/projects"
               className="group relative overflow-hidden rounded-2xl"
             >
@@ -283,67 +359,69 @@ export default function Home() {
         </div>
 
         {/* Desktop: interactive showcase */}
-        <div className="mt-12 hidden gap-6 lg:grid lg:grid-cols-5">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0.4, scale: 0.99 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="relative overflow-hidden rounded-3xl lg:col-span-3"
-          >
-            <img
-              src={projects[active].images[0]}
-              alt={projects[active].title}
-              className="aspect-[16/11] w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/20 to-transparent" />
-            <div className="absolute bottom-0 p-8">
-              <div className="flex items-center gap-2 text-sm text-electric-400">
-                <Building2 className="size-4" />
-                {projects[active].client}
+        {projects.length > 0 && (
+          <div className="mt-12 hidden gap-6 lg:grid lg:grid-cols-5">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0.4, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4 }}
+              className="relative overflow-hidden rounded-3xl lg:col-span-3"
+            >
+              <img
+                src={projects[active].images[0]}
+                alt={projects[active].title}
+                className="aspect-[16/11] w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/20 to-transparent" />
+              <div className="absolute bottom-0 p-8">
+                <div className="flex items-center gap-2 text-sm text-electric-400">
+                  <Building2 className="size-4" />
+                  {projects[active].client}
+                </div>
+                <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                  {projects[active].title}
+                </h3>
               </div>
-              <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                {projects[active].title}
-              </h3>
-            </div>
-          </motion.div>
+            </motion.div>
 
-          <div className="flex flex-col gap-2 lg:col-span-2">
-            {projects.map((project, i) => (
-              <button
-                key={project.title}
-                onMouseEnter={() => setActive(i)}
-                onClick={() => setActive(i)}
-                className={`group flex items-center gap-4 rounded-2xl border p-3 text-left transition-all ${
-                  active === i
-                    ? 'border-electric-500 bg-electric-500/5'
-                    : 'border-steel-200 hover:border-steel-300'
-                }`}
-              >
-                <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-steel-100">
-                  <img
-                    src={project.images[0]}
-                    alt={project.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="truncate font-semibold text-navy-900">
-                    {project.title}
-                  </h4>
-                  <p className="truncate text-sm text-steel-500">
-                    {project.client}
-                  </p>
-                </div>
-                <ArrowUpRight
-                  className={`ml-auto size-5 shrink-0 transition-colors ${
-                    active === i ? 'text-electric-500' : 'text-steel-300'
+            <div className="flex flex-col gap-2 lg:col-span-2">
+              {projects.map((project, i) => (
+                <button
+                  key={project.id}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  className={`group flex items-center gap-4 rounded-2xl border p-3 text-left transition-all ${
+                    active === i
+                      ? 'border-electric-500 bg-electric-500/5'
+                      : 'border-steel-200 hover:border-steel-300'
                   }`}
-                />
-              </button>
-            ))}
+                >
+                  <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-steel-100">
+                    <img
+                      src={project.images[0]}
+                      alt={project.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="truncate font-semibold text-navy-900">
+                      {project.title}
+                    </h4>
+                    <p className="truncate text-sm text-steel-500">
+                      {project.client}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    className={`ml-auto size-5 shrink-0 transition-colors ${
+                      active === i ? 'text-electric-500' : 'text-steel-300'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       {/* Clients — marquee */}

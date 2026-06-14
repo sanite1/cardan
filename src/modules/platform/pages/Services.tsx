@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Zap, Wrench, RefreshCw, Check, ChevronDown, ArrowUpRight } from 'lucide-react';
+import {
+  Zap,
+  Wrench,
+  RefreshCw,
+  Check,
+  ChevronDown,
+  ArrowUpRight,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CTASection from '../components/CTASection';

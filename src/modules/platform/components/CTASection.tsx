@@ -16,6 +16,7 @@ export default function CTASection() {
       >
         <div className="absolute inset-0 bg-grid opacity-30" />
         <div className="absolute -left-20 -bottom-20 size-72 rounded-full bg-electric-500/20 blur-3xl" />
+        <div className="absolute -right-16 -top-16 size-72 rounded-full bg-navy-500/30 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-2xl">
           <h2 className="text-3xl font-bold text-white text-balance sm:text-4xl">
             Have an electrical or mechanical challenge?

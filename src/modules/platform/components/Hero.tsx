@@ -50,7 +50,9 @@ export default function Hero() {
         >
           <h1 className="text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
             Powering Nigeria with{' '}
-            <span className="text-electric-400">Electrical &amp; Mechanical</span>{' '}
+            <span className="text-electric-400">
+              Electrical &amp; Mechanical
+            </span>{' '}
             Engineering Excellence
           </h1>
 
@@ -60,12 +62,20 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
             <Link to="/services" className="w-full sm:w-auto">
-              <Button variant="accent" size="lg" className="w-full justify-center">
+              <Button
+                variant="accent"
+                size="lg"
+                className="w-full justify-center"
+              >
                 Explore Our Services <ArrowRight />
               </Button>
             </Link>
             <Link to="/contact" className="w-full sm:w-auto">
-              <Button variant="light" size="lg" className="w-full justify-center">
+              <Button
+                variant="light"
+                size="lg"
+                className="w-full justify-center"
+              >
                 Request a Quote
               </Button>
             </Link>

@@ -46,4 +46,10 @@ export const pageSeo = {
       'Get in touch with Cardan Engineering Limited in Akowonjo, Lagos. Call +234 909 118 0002 or email info@cardaneng.com for electrical and mechanical engineering enquiries.',
     path: '/contact',
   },
+  news: {
+    title: 'News & Updates | Cardan Engineering Limited',
+    description:
+      'Latest news, projects and announcements from Cardan Engineering Limited — electrical and mechanical engineering across Nigeria.',
+    path: '/news',
+  },
 } satisfies Record<string, PageSeo>;

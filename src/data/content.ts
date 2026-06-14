@@ -105,24 +105,96 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { name: 'MB Distribution Board', brand: 'Alfanar', image: '/images/resource/product/product1.png' },
-  { name: 'MF Switchgear', brand: 'Alfanar', image: '/images/resource/product/product3.png' },
-  { name: 'Package & Unit Substation', brand: 'Alfanar', image: '/images/resource/product/product2.png' },
-  { name: 'Distribution Transformers', brand: 'Alfanar', image: '/images/resource/product/product1.png' },
-  { name: 'Lighting & Bell Switches', brand: 'Alfanar', image: '/images/resource/product/product2/switch.png' },
-  { name: 'Power Socket Outlets', brand: 'Alfanar', image: '/images/resource/product/product2/socket.png' },
-  { name: 'Electric Lighting Lamps', brand: 'Alfanar', image: '/images/resource/product/product2/bulb.png' },
-  { name: 'Cables & Wires', brand: 'Alfanar', image: '/images/resource/product/product2/wires.png' },
-  { name: 'Delta Strut Systems', brand: 'Transdelta', image: '/images/resource/product/product2/1.png' },
-  { name: 'Cable Trucking & Fittings', brand: 'Transdelta', image: '/images/resource/product/product2/2.png' },
-  { name: 'Cable Ladder', brand: 'Transdelta', image: '/images/resource/product/product2/3.png' },
-  { name: 'Delta Cleat', brand: 'Transdelta', image: '/images/resource/product/product2/cleat.png' },
-  { name: 'Delta Pull Box', brand: 'Transdelta', image: '/images/resource/product/product2/pullbox.png' },
-  { name: 'Delta Wire Basket', brand: 'Transdelta', image: '/images/resource/product/product2/basket-tray.png' },
-  { name: 'G.I. Conduits & Accessories', brand: 'Transdelta', image: '/images/resource/product/product2/conduit.png' },
-  { name: 'Single Phase Variable Speed Drive (ATV12)', brand: 'Others', image: '/images/resource/product/product2/phase.png' },
-  { name: 'Insect-O-Cutor', brand: 'Others', image: '/images/resource/product/product2/insocutor.png' },
-  { name: 'Heating Jacket', brand: 'Others', image: '/images/resource/product/product2/heat.png' },
+  {
+    name: 'MB Distribution Board',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product1.png',
+  },
+  {
+    name: 'MF Switchgear',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product3.png',
+  },
+  {
+    name: 'Package & Unit Substation',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product2.png',
+  },
+  {
+    name: 'Distribution Transformers',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product1.png',
+  },
+  {
+    name: 'Lighting & Bell Switches',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product2/switch.png',
+  },
+  {
+    name: 'Power Socket Outlets',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product2/socket.png',
+  },
+  {
+    name: 'Electric Lighting Lamps',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product2/bulb.png',
+  },
+  {
+    name: 'Cables & Wires',
+    brand: 'Alfanar',
+    image: '/images/resource/product/product2/wires.png',
+  },
+  {
+    name: 'Delta Strut Systems',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/1.png',
+  },
+  {
+    name: 'Cable Trucking & Fittings',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/2.png',
+  },
+  {
+    name: 'Cable Ladder',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/3.png',
+  },
+  {
+    name: 'Delta Cleat',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/cleat.png',
+  },
+  {
+    name: 'Delta Pull Box',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/pullbox.png',
+  },
+  {
+    name: 'Delta Wire Basket',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/basket-tray.png',
+  },
+  {
+    name: 'G.I. Conduits & Accessories',
+    brand: 'Transdelta',
+    image: '/images/resource/product/product2/conduit.png',
+  },
+  {
+    name: 'Single Phase Variable Speed Drive (ATV12)',
+    brand: 'Others',
+    image: '/images/resource/product/product2/phase.png',
+  },
+  {
+    name: 'Insect-O-Cutor',
+    brand: 'Others',
+    image: '/images/resource/product/product2/insocutor.png',
+  },
+  {
+    name: 'Heating Jacket',
+    brand: 'Others',
+    image: '/images/resource/product/product2/heat.png',
+  },
 ];
 
 export type Project = {
@@ -135,12 +207,18 @@ export const projects: Project[] = [
   {
     title: 'UPS System Installation',
     client: 'Nigerian Bottling Company (NBC), Abuja',
-    images: ['/images/resource/project/ups.png', '/images/resource/project/ups1.png'],
+    images: [
+      '/images/resource/project/ups.png',
+      '/images/resource/project/ups1.png',
+    ],
   },
   {
     title: 'Cable Arrangement & Management',
     client: 'Unilever Factory',
-    images: ['/images/resource/project/ups2.png', '/images/resource/project/ups3.png'],
+    images: [
+      '/images/resource/project/ups2.png',
+      '/images/resource/project/ups3.png',
+    ],
   },
   {
     title: 'Generator Synchronization',
@@ -181,6 +259,7 @@ export const navLinks = [
   { label: 'Services', to: '/services' },
   { label: 'Projects', to: '/projects' },
   { label: 'Products', to: '/products' },
+  { label: 'News', to: '/news' },
   { label: 'Contact', to: '/contact' },
 ] as const;
 

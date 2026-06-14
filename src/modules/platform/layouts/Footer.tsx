@@ -75,20 +75,19 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <FooterHeading>Services</FooterHeading>
             <ul className="mt-5 space-y-3">
-              {[
-                ...services.map((s) => s.title),
-                'Equipment Supply',
-              ].map((label) => (
-                <li key={label}>
-                  <Link
-                    to="/services"
-                    className="group inline-flex items-center gap-1.5 text-sm text-steel-400 transition-colors hover:text-white"
-                  >
-                    <span className="h-px w-0 bg-electric-500 transition-all duration-300 group-hover:w-4" />
-                    {label}
-                  </Link>
-                </li>
-              ))}
+              {[...services.map((s) => s.title), 'Equipment Supply'].map(
+                (label) => (
+                  <li key={label}>
+                    <Link
+                      to="/services"
+                      className="group inline-flex items-center gap-1.5 text-sm text-steel-400 transition-colors hover:text-white"
+                    >
+                      <span className="h-px w-0 bg-electric-500 transition-all duration-300 group-hover:w-4" />
+                      {label}
+                    </Link>
+                  </li>
+                )
+              )}
             </ul>
           </div>
 

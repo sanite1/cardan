@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useCallback, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -8,12 +8,16 @@ import {
   CheckCircle2,
   Clock,
   ArrowUpRight,
+  Loader2,
+  AlertCircle,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PageMeta from '@/components/shared/PageMeta';
 import { pageSeo } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import { contact } from '@/data/content';
+import { submitContact, isApiMode } from '@/lib/content/store';
+import Turnstile, { turnstileEnabled } from '@/components/shared/Turnstile';
 
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
   contact.address
@@ -45,15 +49,55 @@ const channels = [
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [token, setToken] = useState<string | null>(null);
+  const handleToken = useCallback((t: string | null) => setToken(t), []);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
     const name = String(data.get('name') ?? '');
-    const subject = String(data.get('subject') ?? 'Website Enquiry');
+    const subject = String(data.get('subject') ?? '') || 'Website Enquiry';
     const message = String(data.get('message') ?? '');
     const email = String(data.get('email') ?? '');
+    const website = String(data.get('website') ?? ''); // honeypot
+
+    setError('');
+
+    // API mode: post to the backend, which emails us + confirms to the sender.
+    if (isApiMode) {
+      if (turnstileEnabled && !token) {
+        setError('Please complete the verification below.');
+        return;
+      }
+      setBusy(true);
+      try {
+        await submitContact({
+          name,
+          email,
+          subject,
+          message,
+          website,
+          turnstileToken: token ?? undefined,
+        });
+        setSent(true);
+        form.reset();
+        setToken(null);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Something went wrong. Please try again or email us directly.'
+        );
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    // Mock/no-backend fallback: hand off to the visitor's email client.
     const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
       subject
@@ -118,11 +162,29 @@ export default function Contact() {
             {sent && (
               <div className="mt-5 flex items-center gap-2 rounded-xl bg-electric-500/10 px-4 py-3 text-sm font-medium text-electric-600">
                 <CheckCircle2 className="size-5 shrink-0" />
-                Your email client is opening. Thank you for reaching out!
+                {isApiMode
+                  ? "Thank you — your message has been sent. We've emailed you a confirmation and will be in touch shortly."
+                  : 'Your email client is opening. Thank you for reaching out!'}
+              </div>
+            )}
+
+            {error && (
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+                <AlertCircle className="size-5 shrink-0" />
+                {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              {/* Honeypot — hidden from real users; bots that fill it are dropped */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field name="name" label="Full Name" required />
                 <Field
@@ -149,13 +211,24 @@ export default function Contact() {
                   placeholder="How can we help?"
                 />
               </div>
+              {isApiMode && <Turnstile onToken={handleToken} />}
+
               <Button
                 type="submit"
                 variant="accent"
                 size="lg"
-                className="w-full sm:w-auto"
+                disabled={busy}
+                className="w-full justify-center sm:w-auto"
               >
-                <Send /> Send Message
+                {busy ? (
+                  <>
+                    <Loader2 className="animate-spin" /> Sending…
+                  </>
+                ) : (
+                  <>
+                    <Send /> Send Message
+                  </>
+                )}
               </Button>
             </form>
           </div>
