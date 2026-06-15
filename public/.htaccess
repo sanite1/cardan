@@ -1,0 +1,11 @@
+# SPA routing for Apache / cPanel: serve index.html for any path that is not a
+# real file or directory, so client-side routes (e.g. /admin, /news/:id) work on
+# direct visits and refreshes instead of returning 404.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

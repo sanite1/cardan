@@ -1,5 +1,5 @@
 // Central SEO config. Update SITE_URL if the production domain changes.
-export const SITE_URL = 'https://cardaneng.com';
+export const SITE_URL = 'https://cardanengineeringltd.com';
 export const SITE_NAME = 'Cardan Engineering Limited';
 
 export type PageSeo = {
@@ -43,7 +43,7 @@ export const pageSeo = {
   contact: {
     title: 'Contact Us | Cardan Engineering Limited',
     description:
-      'Get in touch with Cardan Engineering Limited in Akowonjo, Lagos. Call +234 909 118 0002 or email info@cardaneng.com for electrical and mechanical engineering enquiries.',
+      'Get in touch with Cardan Engineering Limited in Akowonjo, Lagos. Call +234 909 118 0002 or email info@cardanengineeringltd.com for electrical and mechanical engineering enquiries.',
     path: '/contact',
   },
   news: {

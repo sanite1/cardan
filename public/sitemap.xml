@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cardaneng.com/</loc>
+    <loc>https://cardanengineeringltd.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cardaneng.com/about</loc>
+    <loc>https://cardanengineeringltd.com/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cardaneng.com/services</loc>
+    <loc>https://cardanengineeringltd.com/services</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cardaneng.com/projects</loc>
+    <loc>https://cardanengineeringltd.com/projects</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cardaneng.com/products</loc>
+    <loc>https://cardanengineeringltd.com/products</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cardaneng.com/news</loc>
+    <loc>https://cardanengineeringltd.com/news</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cardaneng.com/contact</loc>
+    <loc>https://cardanengineeringltd.com/contact</loc>
     <priority>0.7</priority>
   </url>
 </urlset>

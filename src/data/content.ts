@@ -21,7 +21,7 @@ export const company = {
 export const contact = {
   phone: '+234 909 118 0002',
   phoneHref: '+2349091180002',
-  email: 'info@cardaneng.com',
+  email: 'info@cardanengineeringltd.com',
   address:
     '15, Shasha Road, Tax Office Building, Opp. Zenith Bank Plc, Akowonjo Roundabout, Akowonjo, Lagos.',
 } as const;
