@@ -94,7 +94,7 @@ export default function Login() {
         </form>
 
         <p className="mt-5 border-t border-steel-200 pt-4 text-center text-xs text-steel-500">
-          Demo login — username{' '}
+          Demo login · username{' '}
           <span className="font-semibold text-navy-700">
             {DEMO_CREDENTIALS.user}
           </span>

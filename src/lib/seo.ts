@@ -49,7 +49,7 @@ export const pageSeo = {
   news: {
     title: 'News & Updates | Cardan Engineering Limited',
     description:
-      'Latest news, projects and announcements from Cardan Engineering Limited — electrical and mechanical engineering across Nigeria.',
+      'Latest news, projects and announcements from Cardan Engineering Limited. Electrical and mechanical engineering across Nigeria.',
     path: '/news',
   },
 } satisfies Record<string, PageSeo>;

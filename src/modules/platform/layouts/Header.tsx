@@ -21,7 +21,7 @@ export default function Header() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-steel-200 bg-white py-3 shadow-sm'
+          ? 'border-b border-white/10 bg-navy-950/80 py-3 backdrop-blur-md'
           : 'bg-transparent py-4 sm:py-5'
       )}
     >
@@ -40,9 +40,7 @@ export default function Header() {
                   'rounded-lg px-4 py-2 text-sm font-medium transition-colors',
                   isActive
                     ? 'text-electric-400'
-                    : scrolled
-                      ? 'text-navy-800 hover:text-electric-600'
-                      : 'text-steel-100 hover:text-white'
+                    : 'text-steel-200 hover:text-white'
                 )
               }
             >
@@ -53,17 +51,14 @@ export default function Header() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <a href={`tel:${contact.phoneHref}`}>
-            <Button variant="primary" size="sm">
+            <Button variant="accent" size="sm">
               <Phone /> {contact.phone}
             </Button>
           </a>
         </div>
 
         <button
-          className={cn(
-            'rounded-lg p-2 lg:hidden',
-            scrolled || open ? 'text-navy-900' : 'text-white'
-          )}
+          className="rounded-lg p-2 text-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -73,7 +68,7 @@ export default function Header() {
 
       {open && (
         <div className="container-px mx-auto mt-3 max-w-7xl lg:hidden">
-          <div className="rounded-2xl border border-steel-200 bg-white p-4 shadow-lg">
+          <div className="rounded-2xl border border-white/10 bg-navy-900/95 p-4 shadow-2xl backdrop-blur-md">
             <nav className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <NavLink
@@ -84,8 +79,8 @@ export default function Header() {
                     cn(
                       'rounded-lg px-4 py-3 text-sm font-medium',
                       isActive
-                        ? 'bg-steel-100 text-electric-600'
-                        : 'text-navy-800'
+                        ? 'bg-white/10 text-electric-400'
+                        : 'text-steel-200'
                     )
                   }
                 >
@@ -97,7 +92,7 @@ export default function Header() {
                 className="mt-2"
                 onClick={() => setOpen(false)}
               >
-                <Button variant="primary" size="md" className="w-full">
+                <Button variant="accent" size="md" className="w-full">
                   <Phone /> {contact.phone}
                 </Button>
               </a>

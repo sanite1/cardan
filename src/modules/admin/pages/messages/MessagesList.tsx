@@ -47,7 +47,7 @@ export default function MessagesList() {
         title="Messages"
         subtitle={
           rows
-            ? `Enquiries from your contact form — ${newCount} new`
+            ? `Enquiries from your contact form · ${newCount} new`
             : 'Enquiries from your contact form.'
         }
       />

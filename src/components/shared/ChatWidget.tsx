@@ -8,7 +8,7 @@ type Faq = { q: string; a: string };
 const faqs: Faq[] = [
   {
     q: 'What services do you offer?',
-    a: 'We provide electrical and mechanical engineering — design, installation and maintenance of power systems, control panels, generator synchronization and precision air-conditioning, plus the supply of quality equipment.',
+    a: 'We provide electrical and mechanical engineering: design, installation and maintenance of power systems, control panels, generator synchronization and precision air conditioning, plus the supply of quality equipment.',
   },
   {
     q: 'How do I request a quote?',
@@ -20,7 +20,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'What brands do you supply?',
-    a: 'We supply trusted brands including Alfanar and Transdelta — distribution boards, switchgear, transformers and cable management systems. See the Products page for the full range.',
+    a: 'We supply trusted brands including Alfanar and Transdelta: distribution boards, switchgear, transformers and cable management systems. See the Products page for the full range.',
   },
   {
     q: 'What are your working hours?',
@@ -48,11 +48,26 @@ export default function ChatWidget() {
   ]);
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, typing, open]);
+
+  // Close when clicking outside the panel (and not on the launcher).
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(e: MouseEvent) {
+      const target = e.target as Node;
+      if (panelRef.current?.contains(target)) return;
+      if (launcherRef.current?.contains(target)) return;
+      setOpen(false);
+    }
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [open]);
 
   function ask(faq: Faq) {
     setMessages((m) => [...m, { from: 'user', text: faq.q }]);
@@ -67,6 +82,7 @@ export default function ChatWidget() {
     <>
       {/* Launcher */}
       <button
+        ref={launcherRef}
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close chat' : 'Open chat'}
         className="fixed bottom-5 right-5 z-50 flex size-14 items-center justify-center rounded-full bg-electric-500 text-white shadow-xl shadow-electric-500/30 transition-all hover:bg-electric-600 active:scale-95"
@@ -98,6 +114,7 @@ export default function ChatWidget() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}

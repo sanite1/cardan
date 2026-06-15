@@ -10,7 +10,7 @@ export default function ClientMarquee() {
             key={`${client.name}-${i}`}
             src={client.logo}
             alt={client.name}
-            className="h-14 w-auto shrink-0 opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
+            className="h-14 w-auto shrink-0 opacity-50 brightness-0 invert transition hover:opacity-100 hover:brightness-100 hover:invert-0"
           />
         ))}
       </div>

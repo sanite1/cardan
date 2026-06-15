@@ -11,7 +11,7 @@ export const company = {
   mission:
     "Anticipating and responding to our client's requirements, exceeding their expectations, to be one of the leading providers of professional electrical and mechanical engineering works.",
   vision:
-    'To be a world-class engineering service provider through technical leadership, consistency, integrity and capacity building.',
+    'To be a world class engineering service provider through technical leadership, consistency, integrity and capacity building.',
   qualityPolicy:
     'We are committed to meeting customer needs through the use of certified and qualified personnel, improved processes and periodic review, while meeting all statutory requirements.',
   about:
@@ -22,7 +22,6 @@ export const contact = {
   phone: '+234 909 118 0002',
   phoneHref: '+2349091180002',
   email: 'info@cardaneng.com',
-  altEmail: 'cardaneng@yahoo.com',
   address:
     '15, Shasha Road, Tax Office Building, Opp. Zenith Bank Plc, Akowonjo Roundabout, Akowonjo, Lagos.',
 } as const;
@@ -61,11 +60,11 @@ export const services: Service[] = [
     points: [
       'Design of power protection and conditioning equipment',
       'Design and installation of control panels',
-      'Precision air-conditioning systems for simultaneous temperature and humidity control',
-      'Design, installation and powering of bottled-water plants',
+      'Precision air conditioning systems for simultaneous temperature and humidity control',
+      'Design, installation and powering of bottled water plants',
       'Design and production of automatic motor starters',
       'Electrical system upgrading and building services',
-      'High-tension panels and power distribution construction',
+      'High tension panels and power distribution construction',
       'Power network synchronization of generators and motorized breakers',
       'Power transformation installation (33/11kV, 11/415V) for rural electrification',
     ],
@@ -75,7 +74,7 @@ export const services: Service[] = [
     title: 'Mechanical Services',
     image: '/images/resource/repair.png',
     summary:
-      'A complete mechanical installation package covering fabrication and on-site installation.',
+      'A complete mechanical installation package covering fabrication and on site installation.',
     points: [
       'Fabrication of cable trays and cable ladders',
       'Complete site installation services',
@@ -90,7 +89,7 @@ export const services: Service[] = [
     summary:
       'Power network synchronization of generators and motorized breakers for continuous, reliable supply.',
     points: [
-      'Multi-generator synchronization',
+      'Multiple generator synchronization',
       'Automatic load sharing',
       'Motorized breaker integration',
       'Commissioning and testing',

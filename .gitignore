@@ -17,3 +17,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Claude Code personal/local settings
+.claude/settings.local.json

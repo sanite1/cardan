@@ -163,7 +163,7 @@ export default function Contact() {
               <div className="mt-5 flex items-center gap-2 rounded-xl bg-electric-500/10 px-4 py-3 text-sm font-medium text-electric-600">
                 <CheckCircle2 className="size-5 shrink-0" />
                 {isApiMode
-                  ? "Thank you — your message has been sent. We've emailed you a confirmation and will be in touch shortly."
+                  ? "Thank you, your message has been sent. We've emailed you a confirmation and will be in touch shortly."
                   : 'Your email client is opening. Thank you for reaching out!'}
               </div>
             )}
@@ -264,10 +264,10 @@ export default function Contact() {
                   <li className="flex gap-3">
                     <Mail className="mt-0.5 size-5 shrink-0 text-electric-400" />
                     <a
-                      href={`mailto:${contact.altEmail}`}
+                      href={`mailto:${contact.email}`}
                       className="text-steel-300 transition-colors hover:text-electric-400"
                     >
-                      {contact.altEmail}
+                      {contact.email}
                     </a>
                   </li>
                 </ul>

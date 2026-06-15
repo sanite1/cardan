@@ -25,10 +25,12 @@
   --color-steel-800: #334252;
   --color-steel-900: #2d3946;
 
-  /* Muted, classic steel-blue accent (replaces the former neon cyan). */
-  --color-electric-400: #84a4c9;
-  --color-electric-500: #426492;
-  --color-electric-600: #324d71;
+  /* Vibrant electric-blue accent for the modern, glowing look. */
+  --color-electric-300: #7dd3fc;
+  --color-electric-400: #38bdf8;
+  --color-electric-500: #0ea5e9;
+  --color-electric-600: #0284c7;
+  --color-electric-700: #0369a1;
 
   --color-background: #ffffff;
   --color-foreground: var(--color-navy-900);
@@ -41,10 +43,10 @@
   --color-accent-foreground: #ffffff;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
 
-  /* Classic, sharp aesthetic — no curves anywhere. */
-  --radius: 0;
+  /* Modern, rounded aesthetic. */
+  --radius: 0.875rem;
 }
 
 @layer base {
@@ -52,27 +54,12 @@
     border-color: var(--color-border);
   }
 
-  /*
-   * Brand-wide design decision: a clean, classic, square-cornered look.
-   * This single rule forces every element flat, overriding any `rounded-*`
-   * utility still in the markup. Remove this block to reintroduce curves.
-   */
-  *,
-  *::before,
-  *::after {
-    border-radius: 0 !important;
-  }
-
-  /*
-   * Classic, editorial type system: an elegant serif for display headings,
-   * paired with Inter for body and UI. Applied at the element level so every
-   * heading inherits it without per-component changes.
-   */
+  /* Modern display type for headings; Inter for body and UI. */
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   html {
@@ -142,6 +129,17 @@
       #000 88%,
       transparent
     );
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1.5px currentColor;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (min-width: 1024px) {
+    .text-stroke {
+      -webkit-text-stroke-width: 2px;
+    }
   }
 
   .outline-number {
