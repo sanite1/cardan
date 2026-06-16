@@ -19,10 +19,8 @@ export default function Header() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-white/10 bg-navy-950/80 py-3 backdrop-blur-md'
-          : 'bg-transparent py-4 sm:py-5'
+        'fixed inset-x-0 top-0 z-50 border-b border-steel-200 bg-white transition-all duration-300',
+        scrolled ? 'py-3 shadow-sm' : 'py-4 sm:py-5'
       )}
     >
       <div className="container-px mx-auto flex max-w-7xl items-center justify-between">
@@ -39,8 +37,8 @@ export default function Header() {
                 cn(
                   'rounded-lg px-4 py-2 text-sm font-medium transition-colors',
                   isActive
-                    ? 'text-electric-400'
-                    : 'text-steel-200 hover:text-white'
+                    ? 'text-electric-600'
+                    : 'text-navy-800 hover:text-electric-600'
                 )
               }
             >
@@ -58,7 +56,7 @@ export default function Header() {
         </div>
 
         <button
-          className="rounded-lg p-2 text-white lg:hidden"
+          className="rounded-lg p-2 text-navy-900 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -68,7 +66,7 @@ export default function Header() {
 
       {open && (
         <div className="container-px mx-auto mt-3 max-w-7xl lg:hidden">
-          <div className="rounded-2xl border border-white/10 bg-navy-900/95 p-4 shadow-2xl backdrop-blur-md">
+          <div className="rounded-2xl border border-steel-200 bg-white p-4 shadow-lg">
             <nav className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <NavLink
@@ -79,8 +77,8 @@ export default function Header() {
                     cn(
                       'rounded-lg px-4 py-3 text-sm font-medium',
                       isActive
-                        ? 'bg-white/10 text-electric-400'
-                        : 'text-steel-200'
+                        ? 'bg-steel-100 text-electric-600'
+                        : 'text-navy-800'
                     )
                   }
                 >

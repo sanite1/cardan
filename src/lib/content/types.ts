@@ -37,6 +37,7 @@ export interface MessageDoc extends BaseDoc {
   subject: string;
   message: string;
   handled: boolean;
+  reply?: string;
 }
 
 export type NewInput<T extends BaseDoc> = Omit<T, keyof BaseDoc>;

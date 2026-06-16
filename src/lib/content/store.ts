@@ -7,9 +7,11 @@ import {
   apiRepos,
   apiUpload,
   apiSendContact,
+  apiReplyMessage,
   isApiMode,
   type ContactPayload,
 } from './api';
+import type { MessageDoc } from './types';
 
 const repos = isApiMode ? apiRepos : mockRepos;
 
@@ -30,6 +32,19 @@ export async function submitContact(payload: ContactPayload): Promise<boolean> {
   if (!isApiMode) return false;
   await apiSendContact(payload);
   return true;
+}
+
+/**
+ * Replies to a contact message. In API mode the backend emails the sender from
+ * the company address and records the reply; in mock mode it just stores the
+ * reply locally and marks the message handled (no email is sent offline).
+ */
+export async function sendMessageReply(
+  id: string,
+  reply: string
+): Promise<MessageDoc> {
+  if (isApiMode) return apiReplyMessage(id, reply);
+  return mockRepos.messages.update(id, { handled: true, reply });
 }
 
 /**

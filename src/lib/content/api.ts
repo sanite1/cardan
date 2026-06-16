@@ -112,6 +112,17 @@ export async function apiSendContact(payload: ContactPayload): Promise<void> {
   });
 }
 
+/** Emails a reply to a contact message from the company address and records it. */
+export async function apiReplyMessage(
+  id: string,
+  reply: string
+): Promise<MessageDoc> {
+  return request<MessageDoc>(`/api/messages/${id}/reply`, {
+    method: 'POST',
+    body: JSON.stringify({ reply }),
+  });
+}
+
 /** Uploads an image file to Cloudinary (via the backend) and returns its URL. */
 export async function apiUpload(file: File): Promise<string> {
   const form = new FormData();

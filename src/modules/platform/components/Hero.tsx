@@ -25,11 +25,11 @@ const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-navy-950">
+    <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-white">
       {/* Drawing-sheet backdrop */}
-      <div className="bg-grid absolute inset-0 opacity-[0.12]" />
+      <div className="bg-grid-dark absolute inset-0 opacity-60" />
       <div className="absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-electric-500/10 blur-3xl" />
-      <div className="absolute bottom-[-10%] left-[-15%] size-[38rem] rounded-full bg-navy-500/20 blur-3xl" />
+      <div className="absolute bottom-[-10%] left-[-15%] size-[34rem] rounded-full bg-electric-400/10 blur-3xl" />
 
       {/* Corner brackets — like a drawing frame */}
       <div className="pointer-events-none absolute inset-5 z-10 sm:inset-8 lg:inset-10">
@@ -55,7 +55,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Oversized kinetic headline */}
-        <h1 className="mt-10 text-[2.75rem] font-bold leading-[1.0] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+        <h1 className="mt-10 text-[2.75rem] font-bold leading-[1.0] tracking-tight text-navy-900 sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
           {lines.map((line, li) => (
             <span key={li} className="block overflow-hidden py-[0.06em]">
               <motion.span
@@ -66,7 +66,7 @@ export default function Hero() {
               >
                 {line.map((seg, si) =>
                   seg.stroke ? (
-                    <span key={si} className="text-stroke text-electric-400">
+                    <span key={si} className="text-stroke text-electric-500">
                       {seg.t}
                     </span>
                   ) : (
@@ -85,7 +85,7 @@ export default function Hero() {
           transition={{ duration: 0.7, ease, delay: 0.7 }}
           className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
         >
-          <p className="max-w-md text-base leading-relaxed text-steel-300 sm:text-lg">
+          <p className="max-w-md text-base leading-relaxed text-steel-600 sm:text-lg">
             Design, installation and maintenance of electrical and mechanical
             systems, built to standard and delivered on site nationwide.
           </p>
@@ -102,7 +102,7 @@ export default function Hero() {
             </Link>
             <Link to="/contact" className="w-full sm:w-auto">
               <Button
-                variant="light"
+                variant="outline"
                 size="lg"
                 className="w-full justify-center"
               >
@@ -114,12 +114,12 @@ export default function Hero() {
       </div>
 
       {/* Kinetic capability ticker */}
-      <div className="marquee-group absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-navy-950/40 py-3.5 backdrop-blur-sm">
+      <div className="marquee-group absolute inset-x-0 bottom-0 z-10 border-t border-steel-200 bg-white/70 py-3.5 backdrop-blur-sm">
         <div className="flex w-max animate-marquee items-center">
           {[...capabilities, ...capabilities].map((c, i) => (
             <span
               key={i}
-              className="flex items-center text-xs font-semibold uppercase tracking-[0.2em] text-steel-400"
+              className="flex items-center text-xs font-semibold uppercase tracking-[0.2em] text-steel-500"
             >
               <span
                 aria-hidden
